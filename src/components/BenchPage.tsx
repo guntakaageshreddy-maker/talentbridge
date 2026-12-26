@@ -340,11 +340,11 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-xs text-slate-500">Interactive 3D Roster · Click Any Card to Flip</p>
-          <h1 className="mt-1 font-display text-3xl font-semibold text-slate-900 tracking-tight">
+          <p className="text-xs text-slate-400">Interactive 3D Roster · Click Any Card to Flip</p>
+          <h1 className="mt-1 font-display text-3xl font-semibold text-white tracking-tight">
             Bench Candidates
           </h1>
-          <p className="mt-1.5 text-sm text-slate-600">
+          <p className="mt-1.5 text-sm text-slate-300">
             {isAdmin
               ? 'Manage complete bench candidate details, intake records, rates, and availability status.'
               : 'Explore anonymized profiles of available technology consultants. Sign in as Admin to open the full candidate details form.'}
@@ -354,7 +354,7 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
           <button
             type="button"
             onClick={openAddForm}
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Add Bench Candidate</span>
@@ -363,19 +363,19 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
       </div>
 
       {error && (
-        <div className="px-4 py-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-800">
+        <div className="px-4 py-3 rounded-lg bg-red-950/60 border border-red-800/80 text-sm text-red-200">
           {error}
         </div>
       )}
       {notice && (
-        <div className="px-4 py-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm text-emerald-900">
+        <div className="px-4 py-3 rounded-lg bg-emerald-950/60 border border-emerald-800/80 text-sm text-emerald-200">
           {notice}
         </div>
       )}
 
       {/* Filter bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-900/90 border border-slate-800 rounded-lg">
           {BENCH_STATUSES.map((status) => (
             <button
               key={status}
@@ -383,8 +383,8 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
               onClick={() => setStatusFilter(status)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 statusFilter === status
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-blue-700 text-white shadow-sm'
+                  : 'text-slate-300 hover:text-white'
               }`}
             >
               {status}
@@ -399,7 +399,7 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search role, skill, or location..."
-            className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
       </div>
@@ -408,13 +408,13 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
       {loading ? (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3].map((n) => (
-            <div key={n} className="h-64 rounded-xl bg-slate-200/70 animate-pulse" />
+            <div key={n} className="h-64 rounded-xl bg-slate-800/70 animate-pulse" />
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-white px-6 py-12 text-center">
-          <p className="text-base font-medium text-slate-900">No bench candidates match</p>
-          <p className="mt-1 text-sm text-slate-600">Adjust your search or status filter.</p>
+        <div className="rounded-xl border border-slate-700/70 bg-[#0d192b]/85 px-6 py-12 text-center">
+          <p className="text-base font-medium text-white">No bench candidates match</p>
+          <p className="mt-1 text-sm text-slate-300">Adjust your search or status filter.</p>
         </div>
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -435,25 +435,25 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       className="p-6 flex flex-col justify-between"
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
+                        <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
                           <span className="font-mono">{candidate.code}</span>
-                          <span>{candidate.status}</span>
+                          <span className="text-emerald-400">{candidate.status}</span>
                         </div>
-                        <h3 className="card-3d-depth-sm mt-2.5 font-display text-lg font-semibold text-slate-900 leading-snug">
+                        <h3 className="card-3d-depth-sm mt-2.5 font-display text-lg font-semibold text-white leading-snug">
                           {candidate.title}
                         </h3>
                         {isAdmin && candidate.full_name && (
-                          <p className="text-sm font-medium text-blue-700 mt-1">
+                          <p className="text-sm font-medium text-blue-400 mt-1">
                             {candidate.full_name}
                           </p>
                         )}
-                        <p className="mt-2.5 text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                        <p className="mt-2.5 text-xs text-slate-300 line-clamp-2 leading-relaxed">
                           {candidate.skills}
                         </p>
                       </div>
 
-                      <div className="pt-4 border-t border-slate-100 flex items-end justify-between gap-2">
-                        <div className="text-xs text-slate-500 space-y-0.5 tabular-nums">
+                      <div className="pt-4 border-t border-slate-800 flex items-end justify-between gap-2">
+                        <div className="text-xs text-slate-400 space-y-0.5 tabular-nums">
                           <p>
                             {candidate.experience_years} yrs · {candidate.work_mode} ·{' '}
                             {candidate.availability}
@@ -463,7 +463,7 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                             {candidate.work_auth ? ` · ${candidate.work_auth}` : ''}
                           </p>
                         </div>
-                        <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 shrink-0">
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-blue-400 shrink-0">
                           <RotateCw className="w-3.5 h-3.5" />
                           Flip
                         </span>
@@ -473,7 +473,7 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
 
                   {/* Back face */}
                   <div
-                    className={`card-3d-face card-3d-face-back absolute inset-0 rounded-xl bg-slate-900 text-slate-100 border border-slate-800 shadow-xl p-6 flex flex-col justify-between ${
+                    className={`card-3d-face card-3d-face-back absolute inset-0 rounded-xl bg-gradient-to-br from-[#0b1b38] via-[#0a1628] to-[#062a21] text-slate-100 border border-slate-600/70 shadow-xl p-6 flex flex-col justify-between ${
                       flipped ? '' : 'pointer-events-none'
                     }`}
                   >
@@ -498,7 +498,7 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       {isAdmin && (
                         <div className="mt-3 text-xs text-slate-300 space-y-0.5">
                           {candidate.target_rate && (
-                            <p className="font-mono text-white">Rate: {candidate.target_rate}</p>
+                            <p className="font-mono text-emerald-300">Rate: {candidate.target_rate}</p>
                           )}
                           {candidate.email && <p className="truncate">{candidate.email}</p>}
                           {candidate.phone && <p>{candidate.phone}</p>}
@@ -507,7 +507,7 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                     </div>
 
                     {isAdmin && (
-                      <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-800">
+                      <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-700/70">
                         <button
                           type="button"
                           onClick={() => openDetails(candidate)}
@@ -522,7 +522,7 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                             onChange={(e) =>
                               handleStatusChange(candidate.id, e.target.value as BenchStatus)
                             }
-                            className="px-2 py-1 text-xs rounded bg-slate-800 border border-slate-700 text-white"
+                            className="px-2 py-1 text-xs rounded bg-slate-900 border border-slate-700 text-white"
                           >
                             <option value="Available">Available</option>
                             <option value="Submitted">Submitted</option>
@@ -559,27 +559,27 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
       {/* Full 18-Field Bench Candidate Details Modal (Add / Edit) */}
       {showForm && isAdmin && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="bench-form-title"
           onClick={() => setShowForm(false)}
         >
           <div
-            className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl bg-white border border-slate-200 shadow-2xl p-6 sm:p-8"
+            className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl bg-[#0d192b] border border-slate-700/80 shadow-2xl p-6 sm:p-8 text-slate-100"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+            <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4 mb-6">
               <div>
                 <h2
                   id="bench-form-title"
-                  className="font-display text-xl font-semibold text-slate-900"
+                  className="font-display text-xl font-semibold text-white"
                 >
                   {editingId !== null
                     ? 'Edit Bench Candidate Details'
                     : 'Bench Candidate Details Form'}
                 </h2>
-                <p className="text-sm text-slate-600 mt-1">
+                <p className="text-sm text-slate-300 mt-1">
                   All personal and identification details are stored privately in SQLite and visible
                   only to authenticated administrators.
                 </p>
@@ -588,14 +588,14 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                 type="button"
                 onClick={() => setShowForm(false)}
                 aria-label="Close form"
-                className="p-2 rounded-lg text-slate-500 hover:bg-slate-100"
+                className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {formError && (
-              <div className="mb-5 px-4 py-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-800">
+              <div className="mb-5 px-4 py-3 rounded-lg bg-red-950/60 border border-red-800/80 text-sm text-red-200">
                 {formError}
               </div>
             )}
@@ -603,12 +603,12 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
             <form onSubmit={handleSaveForm} className="space-y-7">
               {/* Section 1: Personal & Contact */}
               <div className="space-y-4">
-                <h3 className="text-sm font-semibold text-slate-900 border-b border-slate-100 pb-2">
+                <h3 className="text-sm font-semibold text-white border-b border-slate-800 pb-2">
                   01. Personal & Contact Information
                 </h3>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="sm:col-span-2">
-                    <label htmlFor="bc-full-name" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-full-name" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Full Legal Name *
                     </label>
                     <input
@@ -617,11 +617,11 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       value={form.fullName}
                       onChange={(e) => updateField('fullName', e.target.value)}
                       placeholder="Full legal name as on passport"
-                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                   <div>
-                    <label htmlFor="bc-email" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-email" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Email
                     </label>
                     <input
@@ -630,11 +630,11 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       value={form.email}
                       onChange={(e) => updateField('email', e.target.value)}
                       placeholder="candidate@example.com"
-                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                   <div>
-                    <label htmlFor="bc-phone" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-phone" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Phone
                     </label>
                     <input
@@ -643,11 +643,11 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       value={form.phone}
                       onChange={(e) => updateField('phone', e.target.value)}
                       placeholder="+1 (555) 234-5678"
-                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                   <div>
-                    <label htmlFor="bc-dob" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-dob" className="block text-xs font-medium text-slate-300 mb-1.5">
                       DOB (MM.DD.YY)
                     </label>
                     <input
@@ -656,11 +656,11 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       onChange={(e) => updateField('dob', e.target.value)}
                       placeholder="04.18.92"
                       maxLength={8}
-                      className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                   <div>
-                    <label htmlFor="bc-linkedin" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-linkedin" className="block text-xs font-medium text-slate-300 mb-1.5">
                       LinkedIn URL
                     </label>
                     <input
@@ -669,11 +669,11 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       value={form.linkedinUrl}
                       onChange={(e) => updateField('linkedinUrl', e.target.value)}
                       placeholder="https://www.linkedin.com/in/username"
-                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                   <div>
-                    <label htmlFor="bc-location" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-location" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Current Location (City, State) *
                     </label>
                     <input
@@ -682,11 +682,11 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       value={form.location}
                       onChange={(e) => updateField('location', e.target.value)}
                       placeholder="Dallas, TX"
-                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                   <div>
-                    <label htmlFor="bc-zip" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-zip" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Zip Code
                     </label>
                     <input
@@ -695,7 +695,7 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       onChange={(e) => updateField('zipCode', e.target.value)}
                       placeholder="75201"
                       maxLength={12}
-                      className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                 </div>
@@ -703,19 +703,19 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
 
               {/* Section 2: Authorization, Rate & Identification */}
               <div className="space-y-4">
-                <h3 className="text-sm font-semibold text-slate-900 border-b border-slate-100 pb-2">
+                <h3 className="text-sm font-semibold text-white border-b border-slate-800 pb-2">
                   02. Work Authorization & Identification
                 </h3>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="bc-work-auth" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-work-auth" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Work Authorization
                     </label>
                     <select
                       id="bc-work-auth"
                       value={form.workAuth}
                       onChange={(e) => updateField('workAuth', e.target.value)}
-                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     >
                       {WORK_AUTH_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>
@@ -725,7 +725,7 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="bc-usa-entry" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-usa-entry" className="block text-xs font-medium text-slate-300 mb-1.5">
                       USA Entry (Year)
                     </label>
                     <input
@@ -734,11 +734,11 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       onChange={(e) => updateField('usaEntryYear', e.target.value)}
                       placeholder="2018"
                       maxLength={4}
-                      className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                   <div>
-                    <label htmlFor="bc-pp-old" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-pp-old" className="block text-xs font-medium text-slate-300 mb-1.5">
                       PP Number (Old)
                     </label>
                     <input
@@ -746,11 +746,11 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       value={form.ppNumberOld}
                       onChange={(e) => updateField('ppNumberOld', e.target.value)}
                       placeholder="Previous passport number"
-                      className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                   <div>
-                    <label htmlFor="bc-pp-new" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-pp-new" className="block text-xs font-medium text-slate-300 mb-1.5">
                       PP Number (New)
                     </label>
                     <input
@@ -758,11 +758,11 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       value={form.ppNumberNew}
                       onChange={(e) => updateField('ppNumberNew', e.target.value)}
                       placeholder="Current passport number"
-                      className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                   <div>
-                    <label htmlFor="bc-ssn" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-ssn" className="block text-xs font-medium text-slate-300 mb-1.5">
                       SSN (last 5 digits)
                     </label>
                     <input
@@ -774,11 +774,11 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       placeholder="12345"
                       maxLength={5}
                       inputMode="numeric"
-                      className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                   <div>
-                    <label htmlFor="bc-rate" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-rate" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Expected Rate (C2C/W2)
                     </label>
                     <input
@@ -786,7 +786,7 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       value={form.targetRate}
                       onChange={(e) => updateField('targetRate', e.target.value)}
                       placeholder="e.g. $85/hr C2C or $78/hr W2"
-                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                 </div>
@@ -794,12 +794,12 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
 
               {/* Section 3: Availability, Education & Experience */}
               <div className="space-y-4">
-                <h3 className="text-sm font-semibold text-slate-900 border-b border-slate-100 pb-2">
+                <h3 className="text-sm font-semibold text-white border-b border-slate-800 pb-2">
                   03. Availability, Education & Experience
                 </h3>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="bc-availability" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-availability" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Availability to Start
                     </label>
                     <input
@@ -807,11 +807,11 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       value={form.availability}
                       onChange={(e) => updateField('availability', e.target.value)}
                       placeholder="Immediate / 1 Week / 2 Weeks"
-                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                   <div>
-                    <label htmlFor="bc-relocate" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-relocate" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Willing to Relocate (Yes/No)
                     </label>
                     <select
@@ -820,14 +820,14 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       onChange={(e) =>
                         updateField('willingToRelocate', e.target.value === 'Yes' ? 'Yes' : 'No')
                       }
-                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     >
                       <option value="Yes">Yes</option>
                       <option value="No">No</option>
                     </select>
                   </div>
                   <div className="sm:col-span-2">
-                    <label htmlFor="bc-education" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-education" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Education (Highest Degree + Year)
                     </label>
                     <input
@@ -835,11 +835,11 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       value={form.education}
                       onChange={(e) => updateField('education', e.target.value)}
                       placeholder="e.g. M.S. Computer Science, 2019"
-                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label htmlFor="bc-employer" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-employer" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Current Employer/Client
                     </label>
                     <input
@@ -847,11 +847,11 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       value={form.currentEmployer}
                       onChange={(e) => updateField('currentEmployer', e.target.value)}
                       placeholder="Current employer or client engagement"
-                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                   <div>
-                    <label htmlFor="bc-exp-it" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-exp-it" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Total IT Experience (Years)
                     </label>
                     <input
@@ -863,11 +863,11 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       value={form.experienceYears}
                       onChange={(e) => updateField('experienceYears', e.target.value)}
                       placeholder="9"
-                      className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                   <div>
-                    <label htmlFor="bc-exp-us" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-exp-us" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Total US Experience (Years)
                     </label>
                     <input
@@ -879,7 +879,7 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       value={form.usExperienceYears}
                       onChange={(e) => updateField('usExperienceYears', e.target.value)}
                       placeholder="6"
-                      className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                 </div>
@@ -887,12 +887,12 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
 
               {/* Section 4: Roster Card Metadata */}
               <div className="space-y-4">
-                <h3 className="text-sm font-semibold text-slate-900 border-b border-slate-100 pb-2">
+                <h3 className="text-sm font-semibold text-white border-b border-slate-800 pb-2">
                   04. Role Profile & Roster Status
                 </h3>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   <div className="sm:col-span-2 lg:col-span-1">
-                    <label htmlFor="bc-title" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-title" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Primary Role Title
                     </label>
                     <input
@@ -900,18 +900,18 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       value={form.title}
                       onChange={(e) => updateField('title', e.target.value)}
                       placeholder="e.g. Senior Java Developer"
-                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                   <div>
-                    <label htmlFor="bc-work-mode" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-work-mode" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Work Mode
                     </label>
                     <select
                       id="bc-work-mode"
                       value={form.workMode}
                       onChange={(e) => updateField('workMode', e.target.value)}
-                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     >
                       <option>Remote</option>
                       <option>Hybrid</option>
@@ -919,14 +919,14 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="bc-status" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-status" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Status
                     </label>
                     <select
                       id="bc-status"
                       value={form.status}
                       onChange={(e) => updateField('status', e.target.value as BenchStatus)}
-                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     >
                       <option value="Available">Available</option>
                       <option value="Submitted">Submitted</option>
@@ -935,7 +935,7 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                     </select>
                   </div>
                   <div className="sm:col-span-2 lg:col-span-3">
-                    <label htmlFor="bc-skills" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-skills" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Primary Skills
                     </label>
                     <input
@@ -943,11 +943,11 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       value={form.skills}
                       onChange={(e) => updateField('skills', e.target.value)}
                       placeholder="Java, Spring Boot, AWS, Microservices, SQL"
-                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                   <div className="sm:col-span-2 lg:col-span-3">
-                    <label htmlFor="bc-summary" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label htmlFor="bc-summary" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Summary Notes
                     </label>
                     <textarea
@@ -956,24 +956,24 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                       value={form.summary}
                       onChange={(e) => updateField('summary', e.target.value)}
                       placeholder="Short technical overview displayed on the roster card"
-                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
                 <button
                   type="button"
                   onClick={() => setShowForm(false)}
-                  className="px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
+                  className="px-4 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white rounded-lg transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 disabled:bg-slate-400 rounded-lg transition-colors"
+                  className="px-5 py-2.5 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 disabled:text-slate-400 rounded-lg transition-colors"
                 >
                   {saving
                     ? 'Saving...'
@@ -990,43 +990,43 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
       {/* Admin Full Candidate Details View Modal */}
       {selected && isAdmin && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
           role="dialog"
           aria-modal="true"
           onClick={() => setSelected(null)}
         >
           <div
-            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-white border border-slate-200 shadow-2xl p-6 sm:p-8 space-y-6"
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-[#0d192b] border border-slate-700/80 shadow-2xl p-6 sm:p-8 space-y-6 text-slate-100"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
               <div>
-                <p className="font-mono text-xs text-slate-500">
-                  {selected.code} · {selected.status}
+                <p className="font-mono text-xs text-slate-400">
+                  {selected.code} · <span className="text-emerald-400">{selected.status}</span>
                 </p>
-                <h2 className="mt-1 font-display text-xl font-semibold text-slate-900">
+                <h2 className="mt-1 font-display text-xl font-semibold text-white">
                   {selected.full_name || selected.title}
                 </h2>
-                <p className="text-sm text-slate-600">{selected.title}</p>
+                <p className="text-sm text-slate-300">{selected.title}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close details"
-                className="p-2 rounded-lg text-slate-500 hover:bg-slate-100"
+                className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5">
-              <p className="text-xs text-slate-600">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900/80 border border-slate-700/80 rounded-lg px-4 py-2.5">
+              <p className="text-xs text-slate-300">
                 Sensitive ID fields (DOB, Passport, SSN) are masked by default.
               </p>
               <button
                 type="button"
                 onClick={() => setRevealSensitive((v) => !v)}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 hover:text-blue-900 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-400 hover:text-blue-300 whitespace-nowrap"
               >
                 {revealSensitive ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                 <span>{revealSensitive ? 'Hide Sensitive' : 'Reveal Sensitive'}</span>
@@ -1035,50 +1035,50 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
 
             <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-4 text-sm">
               <div>
-                <dt className="text-xs text-slate-500">Full Legal Name</dt>
-                <dd className="text-slate-900 mt-0.5">{selected.full_name || '—'}</dd>
+                <dt className="text-xs text-slate-400">Full Legal Name</dt>
+                <dd className="text-white mt-0.5">{selected.full_name || '—'}</dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Work Authorization</dt>
-                <dd className="text-slate-900 mt-0.5">{selected.work_auth || '—'}</dd>
+                <dt className="text-xs text-slate-400">Work Authorization</dt>
+                <dd className="text-white mt-0.5">{selected.work_auth || '—'}</dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Expected Rate (C2C/W2)</dt>
-                <dd className="text-slate-900 font-mono mt-0.5">{selected.target_rate || '—'}</dd>
+                <dt className="text-xs text-slate-400">Expected Rate (C2C/W2)</dt>
+                <dd className="text-emerald-300 font-mono mt-0.5">{selected.target_rate || '—'}</dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Email</dt>
-                <dd className="text-slate-900 mt-0.5 break-all">{selected.email || '—'}</dd>
+                <dt className="text-xs text-slate-400">Email</dt>
+                <dd className="text-white mt-0.5 break-all">{selected.email || '—'}</dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Phone</dt>
-                <dd className="text-slate-900 mt-0.5">{selected.phone || '—'}</dd>
+                <dt className="text-xs text-slate-400">Phone</dt>
+                <dd className="text-white mt-0.5">{selected.phone || '—'}</dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">DOB (MM.DD.YY)</dt>
-                <dd className="text-slate-900 font-mono mt-0.5">
+                <dt className="text-xs text-slate-400">DOB (MM.DD.YY)</dt>
+                <dd className="text-white font-mono mt-0.5">
                   {maskValue(selected.dob, revealSensitive)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Current Location (City, State)</dt>
-                <dd className="text-slate-900 mt-0.5">{selected.location || '—'}</dd>
+                <dt className="text-xs text-slate-400">Current Location (City, State)</dt>
+                <dd className="text-white mt-0.5">{selected.location || '—'}</dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Zip Code</dt>
-                <dd className="text-slate-900 font-mono mt-0.5">{selected.zip_code || '—'}</dd>
+                <dt className="text-xs text-slate-400">Zip Code</dt>
+                <dd className="text-white font-mono mt-0.5">{selected.zip_code || '—'}</dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Availability to Start</dt>
-                <dd className="text-slate-900 mt-0.5">{selected.availability || '—'}</dd>
+                <dt className="text-xs text-slate-400">Availability to Start</dt>
+                <dd className="text-white mt-0.5">{selected.availability || '—'}</dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Willing to Relocate (Yes/No)</dt>
-                <dd className="text-slate-900 mt-0.5">{selected.willing_to_relocate || 'No'}</dd>
+                <dt className="text-xs text-slate-400">Willing to Relocate (Yes/No)</dt>
+                <dd className="text-white mt-0.5">{selected.willing_to_relocate || 'No'}</dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="text-xs text-slate-500">LinkedIn URL</dt>
-                <dd className="text-slate-900 mt-0.5">
+                <dt className="text-xs text-slate-400">LinkedIn URL</dt>
+                <dd className="text-white mt-0.5">
                   {(() => {
                     const href = getSafeHref(selected.linkedin_url);
                     return href ? (
@@ -1086,7 +1086,7 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-blue-700 hover:underline break-all"
+                        className="inline-flex items-center gap-1 text-blue-400 hover:underline break-all"
                       >
                         <span>{href}</span>
                         <ExternalLink className="w-3.5 h-3.5 shrink-0" />
@@ -1098,54 +1098,54 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                 </dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="text-xs text-slate-500">Education (Highest Degree + Year)</dt>
-                <dd className="text-slate-900 mt-0.5">{selected.education || '—'}</dd>
+                <dt className="text-xs text-slate-400">Education (Highest Degree + Year)</dt>
+                <dd className="text-white mt-0.5">{selected.education || '—'}</dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">USA Entry (Year)</dt>
-                <dd className="text-slate-900 font-mono mt-0.5">
+                <dt className="text-xs text-slate-400">USA Entry (Year)</dt>
+                <dd className="text-white font-mono mt-0.5">
                   {selected.usa_entry_year || '—'}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Current Employer/Client</dt>
-                <dd className="text-slate-900 mt-0.5">{selected.current_employer || '—'}</dd>
+                <dt className="text-xs text-slate-400">Current Employer/Client</dt>
+                <dd className="text-white mt-0.5">{selected.current_employer || '—'}</dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">PP Number (Old & New)</dt>
-                <dd className="text-slate-900 font-mono mt-0.5">
+                <dt className="text-xs text-slate-400">PP Number (Old & New)</dt>
+                <dd className="text-white font-mono mt-0.5">
                   Old: {maskValue(selected.pp_number_old, revealSensitive)} · New:{' '}
                   {maskValue(selected.pp_number_new, revealSensitive)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">SSN (last 5 digits)</dt>
-                <dd className="text-slate-900 font-mono mt-0.5">
+                <dt className="text-xs text-slate-400">SSN (last 5 digits)</dt>
+                <dd className="text-white font-mono mt-0.5">
                   {maskValue(selected.ssn_last5, revealSensitive)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Total IT Experience (Years)</dt>
-                <dd className="text-slate-900 font-mono mt-0.5 tabular-nums">
+                <dt className="text-xs text-slate-400">Total IT Experience (Years)</dt>
+                <dd className="text-white font-mono mt-0.5 tabular-nums">
                   {selected.experience_years ?? 0}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Total US Experience (Years)</dt>
-                <dd className="text-slate-900 font-mono mt-0.5 tabular-nums">
+                <dt className="text-xs text-slate-400">Total US Experience (Years)</dt>
+                <dd className="text-white font-mono mt-0.5 tabular-nums">
                   {selected.us_experience_years ?? 0}
                 </dd>
               </div>
             </dl>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800">
               <button
                 type="button"
                 onClick={() => handleCopySummary(selected)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-100 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors"
               >
                 {copiedId === selected.id ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-700" />
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
                 ) : (
                   <Copy className="w-3.5 h-3.5" />
                 )}
@@ -1156,7 +1156,7 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                 <button
                   type="button"
                   onClick={() => handleDelete(selected.id)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-red-700 hover:text-red-900"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-red-400 hover:text-red-300"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>Delete</span>
@@ -1164,7 +1164,7 @@ export function BenchPage({ user, onStatsChange }: BenchPageProps) {
                 <button
                   type="button"
                   onClick={() => openEditForm(selected)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg"
                 >
                   <Pencil className="w-3.5 h-3.5" />
                   <span>Edit Details</span>

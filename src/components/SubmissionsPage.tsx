@@ -239,11 +239,11 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
     return (
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <TiltCard3D maxTilt={4} className="p-8 sm:p-12 text-center">
-          <Lock className="w-8 h-8 text-blue-700 mx-auto mb-4" />
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
+          <Lock className="w-8 h-8 text-blue-400 mx-auto mb-4" />
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">
             Resume Submissions Portal
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
             Candidates must sign in or create an account to upload resumes and check submission
             status. Uploaded resumes are private and visible only to the submitting candidate and
             administrators.
@@ -252,21 +252,21 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
             <button
               type="button"
               onClick={() => onOpenAuth('register')}
-              className="px-5 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="px-5 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               Create Candidate Account
             </button>
             <button
               type="button"
               onClick={() => onOpenAuth('login')}
-              className="px-5 py-2.5 text-sm font-medium text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="px-5 py-2.5 text-sm font-medium text-slate-100 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               Candidate Sign In
             </button>
             <button
               type="button"
               onClick={() => onOpenAuth('admin')}
-              className="px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-slate-900 underline underline-offset-4 whitespace-nowrap shrink-0"
+              className="px-4 py-2.5 text-sm font-medium text-slate-300 hover:text-white underline underline-offset-4 whitespace-nowrap shrink-0"
             >
               Admin Sign In
             </button>
@@ -283,13 +283,13 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             {isAdmin ? 'Administrator View · All Candidate Resumes' : 'Candidate View · Private Submissions'}
           </p>
-          <h1 className="mt-1 font-display text-3xl font-semibold text-slate-900 tracking-tight">
+          <h1 className="mt-1 font-display text-3xl font-semibold text-white tracking-tight">
             Submissions
           </h1>
-          <p className="mt-1.5 text-sm text-slate-600">
+          <p className="mt-1.5 text-sm text-slate-300">
             {isAdmin
               ? 'Review incoming candidate resumes, download attachments, and update hiring pipeline stages.'
               : 'Submit your resume for open roles and monitor review progress directly.'}
@@ -299,7 +299,7 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
           <button
             type="button"
             onClick={() => setShowForm((v) => !v)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             {showForm ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
             <span>{showForm ? 'Close Form' : isAdmin ? 'Add Submission' : 'Submit Resume'}</span>
@@ -308,12 +308,12 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
       </div>
 
       {error && (
-        <div className="px-4 py-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-800">
+        <div className="px-4 py-3 rounded-lg bg-red-950/60 border border-red-800/80 text-sm text-red-200">
           {error}
         </div>
       )}
       {notice && (
-        <div className="px-4 py-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm text-emerald-900">
+        <div className="px-4 py-3 rounded-lg bg-emerald-950/60 border border-emerald-800/80 text-sm text-emerald-200">
           {notice}
         </div>
       )}
@@ -322,13 +322,13 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
       {showForm && (
         <form
           onSubmit={handleCreateSubmission}
-          className="rounded-xl bg-white border border-slate-200 p-6 sm:p-8 space-y-6"
+          className="rounded-xl bg-[#0d192b]/90 backdrop-blur-sm border border-slate-700/70 p-6 sm:p-8 space-y-6"
         >
-          <div className="border-b border-slate-100 pb-4">
-            <h2 className="font-display text-lg font-semibold text-slate-900">
+          <div className="border-b border-slate-800 pb-4">
+            <h2 className="font-display text-lg font-semibold text-white">
               {isAdmin ? 'Record Candidate Submission' : 'Upload Your Resume'}
             </h2>
-            <p className="text-sm text-slate-600 mt-1">
+            <p className="text-sm text-slate-300 mt-1">
               Accepted file formats: PDF, DOC, DOCX, or TXT up to 5 MB.
             </p>
           </div>
@@ -337,7 +337,7 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
             {isAdmin && (
               <>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
                     Candidate Name
                   </label>
                   <input
@@ -345,11 +345,11 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
                     value={candidateName}
                     onChange={(e) => setCandidateName(e.target.value)}
                     placeholder="Full name"
-                    className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
                     Candidate Email
                   </label>
                   <input
@@ -358,25 +358,25 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
                     value={candidateEmail}
                     onChange={(e) => setCandidateEmail(e.target.value)}
                     placeholder="candidate@example.com"
-                    className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
                     Client Organization
                   </label>
                   <input
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
                     placeholder="Optional client name"
-                    className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
               </>
             )}
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
                 Target Role / Job Title
               </label>
               <input
@@ -384,12 +384,12 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
                 value={jobTitle}
                 onChange={(e) => setJobTitle(e.target.value)}
                 placeholder="e.g. Senior Cloud Engineer"
-                className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
                 Phone Number
               </label>
               <input
@@ -397,24 +397,24 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+1 (555) 000-0000"
-                className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
                 Current Location
               </label>
               <input
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="City, State or Remote"
-                className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
                 Years of Experience
               </label>
               <input
@@ -425,18 +425,18 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
                 value={experienceYears}
                 onChange={(e) => setExperienceYears(e.target.value)}
                 placeholder="6"
-                className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
                 Work Authorization
               </label>
               <select
                 value={workAuth}
                 onChange={(e) => setWorkAuth(e.target.value)}
-                className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option>US Citizen</option>
                 <option>Green Card</option>
@@ -448,25 +448,25 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
                 Expected Rate / Salary
               </label>
               <input
                 value={expectedRate}
                 onChange={(e) => setExpectedRate(e.target.value)}
                 placeholder="e.g. $85/hr or $145k/yr"
-                className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
                 Availability
               </label>
               <select
                 value={availability}
                 onChange={(e) => setAvailability(e.target.value)}
-                className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option>Immediate</option>
                 <option>1 Week</option>
@@ -476,20 +476,20 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
                 Key Technical Skills
               </label>
               <input
                 value={skills}
                 onChange={(e) => setSkills(e.target.value)}
                 placeholder="Python, AWS, Kubernetes, React, SQL..."
-                className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">
+            <label className="block text-xs font-medium text-slate-300 mb-1.5">
               Professional Summary
             </label>
             <textarea
@@ -497,28 +497,28 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
               placeholder="Briefly highlight recent projects, industries, or certifications."
-              className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
           {/* Resume upload control */}
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">
+            <label className="block text-xs font-medium text-slate-300 mb-1.5">
               Resume File {isAdmin ? '(Optional)' : '(Required)'}
             </label>
-            <label className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-4 rounded-lg border border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100 cursor-pointer transition-colors">
+            <label className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-4 rounded-lg border border-dashed border-slate-600 bg-slate-900/70 hover:bg-slate-800/80 cursor-pointer transition-colors">
               <div className="flex items-center gap-3 min-w-0">
-                <FileUp className="w-5 h-5 text-blue-700 shrink-0" />
+                <FileUp className="w-5 h-5 text-blue-400 shrink-0" />
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-slate-900 truncate">
+                  <p className="text-sm font-medium text-white truncate">
                     {resumeFile ? resumeFile.name : 'Choose a PDF, DOC, DOCX, or TXT resume'}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-400">
                     {resumeFile ? formatBytes(resumeFile.size) : 'Maximum file size 5 MB'}
                   </p>
                 </div>
               </div>
-              <span className="text-xs font-medium text-blue-700 whitespace-nowrap shrink-0">
+              <span className="text-xs font-medium text-blue-400 whitespace-nowrap shrink-0">
                 {resumeFile ? 'Replace File' : 'Browse Files'}
               </span>
               <input
@@ -534,14 +534,14 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
+              className="px-4 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white rounded-lg transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 disabled:bg-slate-400 rounded-lg transition-colors"
+              className="px-5 py-2.5 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 disabled:text-slate-400 rounded-lg transition-colors"
             >
               {submitting ? 'Submitting...' : 'Submit Resume'}
             </button>
@@ -551,7 +551,7 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
 
       {/* Search, filter & view toolbar */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-900/90 border border-slate-800 rounded-lg">
           {(['All', ...STATUS_OPTIONS] as const).map((status) => (
             <button
               key={status}
@@ -559,8 +559,8 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
               onClick={() => setStatusFilter(status)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 statusFilter === status
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-blue-700 text-white shadow-sm'
+                  : 'text-slate-300 hover:text-white'
               }`}
             >
               {status}
@@ -576,16 +576,16 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search role, name, or skill..."
-              className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
-          <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg shrink-0">
+          <div className="inline-flex items-center gap-1 p-1 bg-slate-900/90 border border-slate-800 rounded-lg shrink-0">
             <button
               type="button"
               onClick={() => setViewMode('cards')}
               aria-label="3D card view"
               className={`p-1.5 rounded-md ${
-                viewMode === 'cards' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'
+                viewMode === 'cards' ? 'bg-blue-700 text-white shadow-sm' : 'text-slate-400 hover:text-white'
               }`}
             >
               <LayoutGrid className="w-4 h-4" />
@@ -595,7 +595,7 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
               onClick={() => setViewMode('table')}
               aria-label="Table view"
               className={`p-1.5 rounded-md ${
-                viewMode === 'table' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'
+                viewMode === 'table' ? 'bg-blue-700 text-white shadow-sm' : 'text-slate-400 hover:text-white'
               }`}
             >
               <Table2 className="w-4 h-4" />
@@ -608,13 +608,13 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
       {loading ? (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3].map((n) => (
-            <div key={n} className="h-52 rounded-xl bg-slate-200/70 animate-pulse" />
+            <div key={n} className="h-52 rounded-xl bg-slate-800/70 animate-pulse" />
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-white px-6 py-14 text-center">
-          <p className="text-base font-medium text-slate-900">No submissions found</p>
-          <p className="mt-1.5 text-sm text-slate-600">
+        <div className="rounded-xl border border-slate-700/70 bg-[#0d192b]/85 px-6 py-14 text-center">
+          <p className="text-base font-medium text-white">No submissions found</p>
+          <p className="mt-1.5 text-sm text-slate-300">
             {submissions.length === 0
               ? isAdmin
                 ? 'Candidate resumes uploaded through the portal will appear here automatically.'
@@ -627,48 +627,48 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
           {filtered.map((sub) => (
             <TiltCard3D key={sub.id} maxTilt={6} className="p-6 flex flex-col">
               <div className="flex items-start justify-between gap-3">
-                <p className="text-xs text-slate-500 font-mono">
-                  {sub.code} · {sub.status}
+                <p className="text-xs text-slate-400 font-mono">
+                  {sub.code} · <span className="text-emerald-400">{sub.status}</span>
                 </p>
-                <span className="text-xs text-slate-500 tabular-nums shrink-0">
+                <span className="text-xs text-slate-400 tabular-nums shrink-0">
                   {formatDate(sub.created_at)}
                 </span>
               </div>
-              <h3 className="card-3d-depth-sm mt-2 font-display text-lg font-semibold text-slate-900">
+              <h3 className="card-3d-depth-sm mt-2 font-display text-lg font-semibold text-white">
                 {sub.job_title}
               </h3>
-              <p className="text-sm text-slate-700 mt-1">
+              <p className="text-sm text-slate-200 mt-1">
                 {sub.candidate_name}
                 {sub.location ? ` · ${sub.location}` : ''}
               </p>
               {isAdmin && (
-                <p className="text-xs text-slate-500 mt-0.5 truncate">{sub.candidate_email}</p>
+                <p className="text-xs text-slate-400 mt-0.5 truncate">{sub.candidate_email}</p>
               )}
               {sub.skills && (
-                <p className="mt-3 text-xs text-slate-600 line-clamp-2">{sub.skills}</p>
+                <p className="mt-3 text-xs text-slate-300 line-clamp-2">{sub.skills}</p>
               )}
-              <div className="mt-4 text-xs text-slate-500 tabular-nums">
+              <div className="mt-4 text-xs text-slate-400 tabular-nums">
                 {sub.experience_years} yrs exp
                 {sub.work_auth ? ` · ${sub.work_auth}` : ''}
                 {sub.expected_rate ? ` · ${sub.expected_rate}` : ''}
               </div>
-              <div className="mt-auto pt-5 flex items-center justify-between gap-2 border-t border-slate-100">
+              <div className="mt-auto pt-5 flex items-center justify-between gap-2 border-t border-slate-800">
                 {sub.resume_filename ? (
                   <button
                     type="button"
                     onClick={() => handleDownload(sub)}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 hover:text-blue-900"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-400 hover:text-blue-300"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span className="truncate max-w-[160px]">Resume</span>
                   </button>
                 ) : (
-                  <span className="text-xs text-slate-400">No file attached</span>
+                  <span className="text-xs text-slate-500">No file attached</span>
                 )}
                 <button
                   type="button"
                   onClick={() => openDetail(sub)}
-                  className="text-xs font-medium text-slate-700 hover:text-slate-900 underline underline-offset-4"
+                  className="text-xs font-medium text-slate-200 hover:text-white underline underline-offset-4"
                 >
                   {isAdmin ? 'Review' : 'Details'}
                 </button>
@@ -677,10 +677,10 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
           ))}
         </div>
       ) : (
-        <div className="rounded-xl border border-slate-200 bg-white overflow-x-auto">
+        <div className="rounded-xl border border-slate-700/70 bg-[#0d192b]/90 overflow-x-auto">
           <table className="w-full text-sm text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
+              <tr className="border-b border-slate-700/70 text-xs font-medium text-slate-400">
                 <th className="py-3 px-4 whitespace-nowrap">Code</th>
                 <th className="py-3 px-4 whitespace-nowrap">Candidate</th>
                 <th className="py-3 px-4 whitespace-nowrap">Role</th>
@@ -690,22 +690,22 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
                 <th className="py-3 px-4 whitespace-nowrap text-right">Resume</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-800">
               {filtered.map((sub) => (
-                <tr key={sub.id} className="hover:bg-slate-50 transition-colors">
-                  <td className="py-3 px-4 font-mono text-xs text-slate-600 whitespace-nowrap">
+                <tr key={sub.id} className="hover:bg-slate-800/50 transition-colors">
+                  <td className="py-3 px-4 font-mono text-xs text-slate-300 whitespace-nowrap">
                     {sub.code}
                   </td>
                   <td className="py-3 px-4 whitespace-nowrap">
-                    <div className="font-medium text-slate-900">{sub.candidate_name}</div>
-                    <div className="text-xs text-slate-500">{sub.candidate_email}</div>
+                    <div className="font-medium text-white">{sub.candidate_name}</div>
+                    <div className="text-xs text-slate-400">{sub.candidate_email}</div>
                   </td>
-                  <td className="py-3 px-4 text-slate-700 whitespace-nowrap">{sub.job_title}</td>
-                  <td className="py-3 px-4 text-slate-700 whitespace-nowrap">{sub.status}</td>
-                  <td className="py-3 px-4 text-right font-mono text-xs text-slate-700 tabular-nums">
+                  <td className="py-3 px-4 text-slate-200 whitespace-nowrap">{sub.job_title}</td>
+                  <td className="py-3 px-4 text-emerald-400 whitespace-nowrap">{sub.status}</td>
+                  <td className="py-3 px-4 text-right font-mono text-xs text-slate-200 tabular-nums">
                     {sub.experience_years}y
                   </td>
-                  <td className="py-3 px-4 text-xs text-slate-500 tabular-nums whitespace-nowrap">
+                  <td className="py-3 px-4 text-xs text-slate-400 tabular-nums whitespace-nowrap">
                     {formatDate(sub.created_at)}
                   </td>
                   <td className="py-3 px-4 text-right whitespace-nowrap space-x-3">
@@ -713,7 +713,7 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
                       <button
                         type="button"
                         onClick={() => handleDownload(sub)}
-                        className="text-xs font-medium text-blue-700 hover:underline"
+                        className="text-xs font-medium text-blue-400 hover:underline"
                       >
                         Download
                       </button>
@@ -721,7 +721,7 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
                     <button
                       type="button"
                       onClick={() => openDetail(sub)}
-                      className="text-xs font-medium text-slate-700 hover:underline"
+                      className="text-xs font-medium text-slate-200 hover:underline"
                     >
                       {isAdmin ? 'Review' : 'View'}
                     </button>
@@ -736,31 +736,31 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
       {/* Submission detail & admin review modal */}
       {selected && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
           role="dialog"
           aria-modal="true"
           onClick={() => setSelected(null)}
         >
           <div
-            className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-xl bg-white border border-slate-200 shadow-2xl p-6 sm:p-7 space-y-5"
+            className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-xl bg-[#0d192b] border border-slate-700/80 shadow-2xl p-6 sm:p-7 space-y-5 text-slate-100"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
               <div>
-                <p className="font-mono text-xs text-slate-500">
+                <p className="font-mono text-xs text-slate-400">
                   {selected.code} · {formatDate(selected.created_at)}
                 </p>
-                <h2 className="mt-1 font-display text-xl font-semibold text-slate-900">
+                <h2 className="mt-1 font-display text-xl font-semibold text-white">
                   {selected.job_title}
                 </h2>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-300">
                   {selected.candidate_name} · {selected.candidate_email}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="p-2 rounded-lg text-slate-500 hover:bg-slate-100"
+                className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -768,61 +768,61 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
 
             <div className="grid grid-cols-2 gap-4 text-sm">
               <div>
-                <p className="text-xs text-slate-500">Location</p>
-                <p className="text-slate-900 mt-0.5">{selected.location || 'Not specified'}</p>
+                <p className="text-xs text-slate-400">Location</p>
+                <p className="text-white mt-0.5">{selected.location || 'Not specified'}</p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">Phone</p>
-                <p className="text-slate-900 mt-0.5">{selected.phone || 'Not specified'}</p>
+                <p className="text-xs text-slate-400">Phone</p>
+                <p className="text-white mt-0.5">{selected.phone || 'Not specified'}</p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">Experience</p>
-                <p className="text-slate-900 mt-0.5 tabular-nums">{selected.experience_years} years</p>
+                <p className="text-xs text-slate-400">Experience</p>
+                <p className="text-white mt-0.5 tabular-nums">{selected.experience_years} years</p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">Work Authorization</p>
-                <p className="text-slate-900 mt-0.5">{selected.work_auth || 'Not specified'}</p>
+                <p className="text-xs text-slate-400">Work Authorization</p>
+                <p className="text-white mt-0.5">{selected.work_auth || 'Not specified'}</p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">Expected Rate</p>
-                <p className="text-slate-900 mt-0.5">{selected.expected_rate || 'Open'}</p>
+                <p className="text-xs text-slate-400">Expected Rate</p>
+                <p className="text-white mt-0.5">{selected.expected_rate || 'Open'}</p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">Availability</p>
-                <p className="text-slate-900 mt-0.5">{selected.availability}</p>
+                <p className="text-xs text-slate-400">Availability</p>
+                <p className="text-white mt-0.5">{selected.availability}</p>
               </div>
             </div>
 
             {selected.skills && (
               <div>
-                <p className="text-xs text-slate-500">Skills</p>
-                <p className="text-sm text-slate-800 mt-1">{selected.skills}</p>
+                <p className="text-xs text-slate-400">Skills</p>
+                <p className="text-sm text-slate-200 mt-1">{selected.skills}</p>
               </div>
             )}
 
             {selected.summary && (
               <div>
-                <p className="text-xs text-slate-500">Summary</p>
-                <p className="text-sm text-slate-700 mt-1 leading-relaxed whitespace-pre-line">
+                <p className="text-xs text-slate-400">Summary</p>
+                <p className="text-sm text-slate-300 mt-1 leading-relaxed whitespace-pre-line">
                   {selected.summary}
                 </p>
               </div>
             )}
 
             {selected.resume_filename && (
-              <div className="flex items-center justify-between gap-4 p-4 rounded-lg bg-slate-50 border border-slate-200">
+              <div className="flex items-center justify-between gap-4 p-4 rounded-lg bg-slate-900/80 border border-slate-700/80">
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-slate-900 truncate">
+                  <p className="text-sm font-medium text-white truncate">
                     {selected.resume_filename}
                   </p>
-                  <p className="text-xs text-slate-500 tabular-nums">
+                  <p className="text-xs text-slate-400 tabular-nums">
                     {formatBytes(selected.resume_size)}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleDownload(selected)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg shrink-0"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download</span>
@@ -831,15 +831,15 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
             )}
 
             {isAdmin ? (
-              <div className="border-t border-slate-100 pt-5 space-y-4">
-                <h3 className="text-sm font-semibold text-slate-900">Administrator Review</h3>
+              <div className="border-t border-slate-800 pt-5 space-y-4">
+                <h3 className="text-sm font-semibold text-white">Administrator Review</h3>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">Status</label>
+                    <label className="block text-xs font-medium text-slate-300 mb-1">Status</label>
                     <select
                       value={editStatus}
                       onChange={(e) => setEditStatus(e.target.value as SubmissionStatus)}
-                      className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900"
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900 text-slate-100"
                     >
                       {STATUS_OPTIONS.map((st) => (
                         <option key={st} value={st}>
@@ -849,19 +849,19 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-300 mb-1">
                       Client Organization
                     </label>
                     <input
                       value={editClient}
                       onChange={(e) => setEditClient(e.target.value)}
                       placeholder="Assign client"
-                      className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900"
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-slate-300 mb-1">
                     Internal Notes
                   </label>
                   <textarea
@@ -869,14 +869,14 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
                     value={editNotes}
                     onChange={(e) => setEditNotes(e.target.value)}
                     placeholder="Screening notes, client feedback, next step..."
-                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500"
                   />
                 </div>
                 <div className="flex items-center justify-between pt-2">
                   <button
                     type="button"
                     onClick={() => handleDelete(selected.id)}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-red-700 hover:text-red-900"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-red-400 hover:text-red-300"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Delete</span>
@@ -885,15 +885,15 @@ export function SubmissionsPage({ user, onOpenAuth, onStatsChange }: Submissions
                     type="button"
                     disabled={savingReview}
                     onClick={handleSaveReview}
-                    className="px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg"
+                    className="px-4 py-2 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg"
                   >
                     {savingReview ? 'Saving...' : 'Save Review'}
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="border-t border-slate-100 pt-4 text-sm text-slate-600">
-                Current Status: <span className="font-medium text-slate-900">{selected.status}</span>
+              <div className="border-t border-slate-800 pt-4 text-sm text-slate-300">
+                Current Status: <span className="font-medium text-emerald-400">{selected.status}</span>
                 {selected.client_name ? ` · Assigned Client: ${selected.client_name}` : ''}
               </div>
             )}

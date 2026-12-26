@@ -47,8 +47,8 @@ export function TiltCard3D({
 
   const surfaceClasses =
     variant === 'dark'
-      ? 'bg-slate-900 border-slate-800 text-slate-100'
-      : 'bg-white border-slate-200/90 text-slate-900';
+      ? 'bg-gradient-to-br from-slate-900/95 via-blue-950/90 to-emerald-950/90 border-blue-800/50 text-slate-100'
+      : 'bg-[#0d192b]/90 backdrop-blur-sm border-slate-700/70 text-slate-100';
 
   return (
     <div className="card-3d-stage h-full">
@@ -58,7 +58,7 @@ export function TiltCard3D({
         onMouseLeave={handleLeave}
         onClick={onClick}
         style={{ transform }}
-        className={`card-3d-body h-full rounded-xl border shadow-[0_12px_30px_-14px_rgba(15,23,42,0.16)] hover:shadow-[0_22px_42px_-16px_rgba(15,23,42,0.22)] overflow-hidden ${surfaceClasses} ${onClick ? 'cursor-pointer' : ''} ${className}`}
+        className={`card-3d-body h-full rounded-xl border shadow-[0_14px_34px_-14px_rgba(0,0,0,0.65)] hover:shadow-[0_22px_44px_-14px_rgba(16,185,129,0.22)] overflow-hidden ${surfaceClasses} ${onClick ? 'cursor-pointer' : ''} ${className}`}
       >
         {children}
         <div

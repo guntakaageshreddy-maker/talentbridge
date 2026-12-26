@@ -151,16 +151,16 @@ export function ServicesPage({ user }: ServicesPageProps) {
       {/* Header Hero */}
       <section className="grid lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-7">
-          <p className="text-xs font-medium text-slate-500">
+          <p className="text-xs font-medium text-emerald-400">
             USA & India · Employment Verification & H1B Documentation
           </p>
           <h1
-            className="mt-2 font-display font-bold text-slate-900 tracking-tight leading-[1.1]"
+            className="mt-2 font-display font-bold text-white tracking-tight leading-[1.1]"
             style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)', textWrap: 'balance' }}
           >
             Background Verification & Employment Documentation Services
           </h1>
-          <p className="mt-4 text-base text-slate-600 leading-relaxed max-w-2xl">
+          <p className="mt-4 text-base text-slate-300 leading-relaxed max-w-2xl">
             We specialize in employment background verification coordination for USA engagements,
             full-time and W2 marketing support for OPT, H4 EAD, and GC EAD candidates, and
             complete H1B documentation assistance including MSA, PO, and vendor letters.
@@ -168,7 +168,7 @@ export function ServicesPage({ user }: ServicesPageProps) {
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <a
               href="#service-inquiry-form"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               <span>Request Assistance</span>
               <ArrowRight className="w-4 h-4" />
@@ -185,7 +185,7 @@ export function ServicesPage({ user }: ServicesPageProps) {
               Need authentic client and vendor documentation readiness for H1B stamping or H1B
               transfer filings? Our compliance desk coordinates:
             </p>
-            <ul className="mt-4 space-y-2 text-sm text-slate-100 border-t border-slate-700 pt-4">
+            <ul className="mt-4 space-y-2 text-sm text-slate-100 border-t border-slate-700/80 pt-4">
               <li>Master Service Agreement (MSA) coordination</li>
               <li>Purchase Order (PO) documentation review</li>
               <li>Client & Vendor Letter readiness packages</li>
@@ -196,44 +196,44 @@ export function ServicesPage({ user }: ServicesPageProps) {
       </section>
 
       {/* Highlights strip */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 border-y border-slate-200 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 bg-white">
+      <section className="grid grid-cols-2 lg:grid-cols-4 border-y border-slate-700/70 divide-y lg:divide-y-0 lg:divide-x divide-slate-700/70 bg-[#0d192b]/85 backdrop-blur-sm">
         <div className="px-6 py-5">
-          <p className="text-xs text-slate-500">Completed in 2026</p>
-          <p className="mt-1 font-mono text-2xl sm:text-3xl font-semibold text-slate-900 tabular-nums">
+          <p className="text-xs text-slate-400">Completed in 2026</p>
+          <p className="mt-1 font-mono text-2xl sm:text-3xl font-semibold text-white tabular-nums">
             8,900+
           </p>
-          <p className="mt-1 text-xs text-slate-500">Background verifications completed</p>
+          <p className="mt-1 text-xs text-slate-400">Background verifications completed</p>
         </div>
-        <div className="px-6 py-5 border-l border-slate-200 lg:border-l-0">
-          <p className="text-xs text-slate-500">Success Record</p>
-          <p className="mt-1 font-mono text-2xl sm:text-3xl font-semibold text-slate-900 tabular-nums">
+        <div className="px-6 py-5 border-l border-slate-700/70 lg:border-l-0">
+          <p className="text-xs text-slate-400">Success Record</p>
+          <p className="mt-1 font-mono text-2xl sm:text-3xl font-semibold text-emerald-400 tabular-nums">
             100%
           </p>
-          <p className="mt-1 text-xs text-slate-500">Proven verification assistance</p>
+          <p className="mt-1 text-xs text-slate-400">Proven verification assistance</p>
         </div>
         <div className="px-6 py-5">
-          <p className="text-xs text-slate-500">Regional Coverage</p>
-          <p className="mt-1 font-display text-xl sm:text-2xl font-semibold text-slate-900">
+          <p className="text-xs text-slate-400">Regional Coverage</p>
+          <p className="mt-1 font-display text-xl sm:text-2xl font-semibold text-white">
             USA & India
           </p>
-          <p className="mt-1 text-xs text-slate-500">Trusted by candidates across India</p>
+          <p className="mt-1 text-xs text-slate-400">Trusted by candidates across India</p>
         </div>
-        <div className="px-6 py-5 border-l border-slate-200 lg:border-l-0">
-          <p className="text-xs text-slate-500">Availability</p>
-          <p className="mt-1 font-mono text-2xl sm:text-3xl font-semibold text-slate-900 tabular-nums">
+        <div className="px-6 py-5 border-l border-slate-700/70 lg:border-l-0">
+          <p className="text-xs text-slate-400">Availability</p>
+          <p className="mt-1 font-mono text-2xl sm:text-3xl font-semibold text-blue-400 tabular-nums">
             24×7
           </p>
-          <p className="mt-1 text-xs text-slate-500">Fast, confidential candidate support</p>
+          <p className="mt-1 text-xs text-slate-400">Fast, confidential candidate support</p>
         </div>
       </section>
 
       {/* 6 Interactive 3D Service Cards */}
       <section>
         <div className="mb-8">
-          <h2 className="font-display text-2xl font-semibold text-slate-900 tracking-tight">
+          <h2 className="font-display text-2xl font-semibold text-white tracking-tight">
             What We Provide
           </h2>
-          <p className="mt-1.5 text-sm text-slate-600 max-w-2xl">
+          <p className="mt-1.5 text-sm text-slate-300 max-w-2xl">
             Structured documentation support and verification coordination tailored for OPT, H4 EAD,
             GC EAD, and H1B professionals.
           </p>
@@ -245,13 +245,13 @@ export function ServicesPage({ user }: ServicesPageProps) {
             return (
               <TiltCard3D key={item.number} maxTilt={6} className="p-6 flex flex-col">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-slate-500">{item.number}</span>
-                  <Icon className="w-5 h-5 text-blue-700" />
+                  <span className="font-mono text-xs text-slate-400">{item.number}</span>
+                  <Icon className="w-5 h-5 text-blue-400" />
                 </div>
-                <h3 className="card-3d-depth-sm mt-4 font-display text-lg font-semibold text-slate-900">
+                <h3 className="card-3d-depth-sm mt-4 font-display text-lg font-semibold text-white">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed flex-1">
+                <p className="mt-2 text-sm text-slate-300 leading-relaxed flex-1">
                   {item.description}
                 </p>
               </TiltCard3D>
@@ -266,28 +266,28 @@ export function ServicesPage({ user }: ServicesPageProps) {
         className="grid lg:grid-cols-12 gap-8 items-start"
       >
         <div className="lg:col-span-5 space-y-5">
-          <h2 className="font-display text-2xl font-semibold text-slate-900 tracking-tight">
+          <h2 className="font-display text-2xl font-semibold text-white tracking-tight">
             Why Choose Us
           </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
+          <p className="text-sm text-slate-300 leading-relaxed">
             Your trusted partner for employment verification and H1B documentation readiness.
           </p>
-          <dl className="divide-y divide-slate-200 border-y border-slate-200 text-sm">
+          <dl className="divide-y divide-slate-700/70 border-y border-slate-700/70 text-sm">
             <div className="py-3.5">
-              <dt className="font-medium text-slate-900">OPT / H4 EAD / GC EAD Marketing Support</dt>
-              <dd className="text-slate-600 mt-0.5">
+              <dt className="font-medium text-white">OPT / H4 EAD / GC EAD Marketing Support</dt>
+              <dd className="text-slate-300 mt-0.5">
                 Dedicated marketing assistance for full-time and W2 opportunities across the USA.
               </dd>
             </div>
             <div className="py-3.5">
-              <dt className="font-medium text-slate-900">Fast, Confidential & Reliable</dt>
-              <dd className="text-slate-600 mt-0.5">
+              <dt className="font-medium text-white">Fast, Confidential & Reliable</dt>
+              <dd className="text-slate-300 mt-0.5">
                 Every verification request and document review stays strictly private.
               </dd>
             </div>
             <div className="py-3.5">
-              <dt className="font-medium text-slate-900">Trusted Across India & USA</dt>
-              <dd className="text-slate-600 mt-0.5">
+              <dt className="font-medium text-white">Trusted Across India & USA</dt>
+              <dd className="text-slate-300 mt-0.5">
                 Consistent 24×7 customer support across US and India time zones.
               </dd>
             </div>
@@ -297,24 +297,24 @@ export function ServicesPage({ user }: ServicesPageProps) {
         <div className="lg:col-span-7">
           <form
             onSubmit={handleSubmit}
-            className="rounded-xl bg-white border border-slate-200 p-6 sm:p-8 space-y-5"
+            className="rounded-xl bg-[#0d192b]/90 backdrop-blur-sm border border-slate-700/70 p-6 sm:p-8 space-y-5"
           >
             <div>
-              <h3 className="font-display text-lg font-semibold text-slate-900">
+              <h3 className="font-display text-lg font-semibold text-white">
                 Contact Us for Assistance
               </h3>
-              <p className="text-sm text-slate-600 mt-1">
+              <p className="text-sm text-slate-300 mt-1">
                 Submit your inquiry and our verification support team will respond promptly.
               </p>
             </div>
 
             {error && (
-              <div className="px-4 py-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-800">
+              <div className="px-4 py-3 rounded-lg bg-red-950/60 border border-red-800/80 text-sm text-red-200">
                 {error}
               </div>
             )}
             {submitSuccess && (
-              <div className="flex items-start gap-2.5 px-4 py-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm text-emerald-900">
+              <div className="flex items-start gap-2.5 px-4 py-3 rounded-lg bg-emerald-950/60 border border-emerald-800/80 text-sm text-emerald-200">
                 <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" />
                 <span>Your inquiry has been received. Our team will reach out shortly.</span>
               </div>
@@ -322,7 +322,7 @@ export function ServicesPage({ user }: ServicesPageProps) {
 
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="svc-name" className="block text-xs font-medium text-slate-700 mb-1.5">
+                <label htmlFor="svc-name" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Full Name *
                 </label>
                 <input
@@ -331,11 +331,11 @@ export function ServicesPage({ user }: ServicesPageProps) {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Your full name"
-                  className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div>
-                <label htmlFor="svc-email" className="block text-xs font-medium text-slate-700 mb-1.5">
+                <label htmlFor="svc-email" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Email Address *
                 </label>
                 <input
@@ -345,11 +345,11 @@ export function ServicesPage({ user }: ServicesPageProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div>
-                <label htmlFor="svc-phone" className="block text-xs font-medium text-slate-700 mb-1.5">
+                <label htmlFor="svc-phone" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Phone / WhatsApp
                 </label>
                 <input
@@ -358,18 +358,18 @@ export function ServicesPage({ user }: ServicesPageProps) {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+1 (555) 234-5678"
-                  className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div>
-                <label htmlFor="svc-visa" className="block text-xs font-medium text-slate-700 mb-1.5">
+                <label htmlFor="svc-visa" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Current Status
                 </label>
                 <select
                   id="svc-visa"
                   value={visaStatus}
                   onChange={(e) => setVisaStatus(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
                   <option>OPT / CPT</option>
                   <option>H4 EAD</option>
@@ -381,14 +381,14 @@ export function ServicesPage({ user }: ServicesPageProps) {
                 </select>
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="svc-type" className="block text-xs font-medium text-slate-700 mb-1.5">
+                <label htmlFor="svc-type" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Service Needed *
                 </label>
                 <select
                   id="svc-type"
                   value={serviceType}
                   onChange={(e) => setServiceType(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
                   {SERVICE_SELECT_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -398,7 +398,7 @@ export function ServicesPage({ user }: ServicesPageProps) {
                 </select>
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="svc-msg" className="block text-xs font-medium text-slate-700 mb-1.5">
+                <label htmlFor="svc-msg" className="block text-xs font-medium text-slate-300 mb-1.5">
                   Details
                 </label>
                 <textarea
@@ -407,7 +407,7 @@ export function ServicesPage({ user }: ServicesPageProps) {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share your timeline and verification or documentation requirements."
-                  className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-700 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
             </div>
@@ -416,7 +416,7 @@ export function ServicesPage({ user }: ServicesPageProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-5 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 disabled:bg-slate-400 rounded-lg transition-colors"
+                className="px-5 py-2.5 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 disabled:text-slate-400 rounded-lg transition-colors"
               >
                 {submitting ? 'Sending...' : 'Submit Inquiry'}
               </button>
@@ -427,26 +427,26 @@ export function ServicesPage({ user }: ServicesPageProps) {
 
       {/* Admin-only inquiries table */}
       {isAdmin && (
-        <section className="space-y-4 pt-4 border-t border-slate-200">
+        <section className="space-y-4 pt-4 border-t border-slate-700/70">
           <div>
-            <h2 className="font-display text-xl font-semibold text-slate-900">
+            <h2 className="font-display text-xl font-semibold text-white">
               Submitted Service Inquiries (Admin Only)
             </h2>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-slate-300">
               Incoming BGV, marketing support, and H1B documentation requests saved in SQLite.
             </p>
           </div>
           {loadingInquiries ? (
-            <div className="h-24 rounded-xl bg-slate-200/70 animate-pulse" />
+            <div className="h-24 rounded-xl bg-slate-800/70 animate-pulse" />
           ) : inquiries.length === 0 ? (
-            <div className="rounded-xl border border-slate-200 bg-white px-6 py-8 text-center text-sm text-slate-600">
+            <div className="rounded-xl border border-slate-700/70 bg-[#0d192b]/85 px-6 py-8 text-center text-sm text-slate-300">
               No service inquiries yet.
             </div>
           ) : (
-            <div className="rounded-xl border border-slate-200 bg-white overflow-x-auto">
+            <div className="rounded-xl border border-slate-700/70 bg-[#0d192b]/90 overflow-x-auto">
               <table className="w-full text-sm text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
+                  <tr className="border-b border-slate-700/70 text-xs font-medium text-slate-400">
                     <th className="py-3 px-4 whitespace-nowrap">Name</th>
                     <th className="py-3 px-4 whitespace-nowrap">Contact</th>
                     <th className="py-3 px-4 whitespace-nowrap">Status</th>
@@ -455,23 +455,23 @@ export function ServicesPage({ user }: ServicesPageProps) {
                     <th className="py-3 px-4 text-right whitespace-nowrap">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-800">
                   {inquiries.map((inq) => (
-                    <tr key={inq.id} className="hover:bg-slate-50">
-                      <td className="py-3 px-4 font-medium text-slate-900 whitespace-nowrap">
+                    <tr key={inq.id} className="hover:bg-slate-800/50">
+                      <td className="py-3 px-4 font-medium text-white whitespace-nowrap">
                         {inq.full_name}
                       </td>
-                      <td className="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">
+                      <td className="py-3 px-4 text-xs text-slate-300 whitespace-nowrap">
                         <div>{inq.email}</div>
                         {inq.phone && <div>{inq.phone}</div>}
                       </td>
-                      <td className="py-3 px-4 text-slate-700 whitespace-nowrap">
+                      <td className="py-3 px-4 text-slate-200 whitespace-nowrap">
                         {inq.visa_status || '—'}
                       </td>
-                      <td className="py-3 px-4 text-slate-700 whitespace-nowrap">
+                      <td className="py-3 px-4 text-slate-200 whitespace-nowrap">
                         {inq.service_type}
                       </td>
-                      <td className="py-3 px-4 text-xs text-slate-600 max-w-xs truncate">
+                      <td className="py-3 px-4 text-xs text-slate-300 max-w-xs truncate">
                         {inq.message || '—'}
                       </td>
                       <td className="py-3 px-4 text-right">
@@ -479,7 +479,7 @@ export function ServicesPage({ user }: ServicesPageProps) {
                           type="button"
                           onClick={() => handleDeleteInquiry(inq.id)}
                           aria-label="Delete inquiry"
-                          className="p-1.5 text-slate-400 hover:text-red-700"
+                          className="p-1.5 text-slate-400 hover:text-red-400"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>

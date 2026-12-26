@@ -450,7 +450,6 @@ app.get('/api/auth/admin/status', (_req, res) => {
   res.json({
     envConfigured: envCfg.configured,
     needsSetup: !envCfg.configured && !dbAdmin,
-    adminEmailHint: envCfg.configured ? envCfg.email : null,
   });
 });
 

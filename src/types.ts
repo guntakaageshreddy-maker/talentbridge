@@ -12,7 +12,6 @@ export interface AuthUser {
 export interface AdminAuthStatus {
   envConfigured: boolean;
   needsSetup: boolean;
-  adminEmailHint: string | null;
 }
 
 export interface PublicStats {

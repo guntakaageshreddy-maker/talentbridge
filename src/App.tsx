@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { ExternalLink, Phone, Mail, MessageCircle } from 'lucide-react';
 import { api, setAuthToken } from './api';
 import { Navbar } from './components/Navbar';
+import { BrandLogo } from './components/BrandLogo';
 import { AuthModal } from './components/AuthModal';
 import type { AuthModalMode } from './components/AuthModal';
 import { HomePage } from './components/HomePage';
@@ -81,7 +82,7 @@ export default function App() {
     : 'home';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FA] text-slate-900">
+    <div className="min-h-screen flex flex-col bg-transparent text-slate-100">
       <Navbar
         activeTab={effectiveTab}
         onSelectTab={handleSelectTab}
@@ -122,10 +123,10 @@ export default function App() {
         {effectiveTab === 'services' && <ServicesPage user={user} />}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white mt-12">
+      <footer className="border-t border-slate-700/60 bg-gradient-to-r from-[#071630]/92 via-[#091526]/95 to-[#05221b]/92 backdrop-blur-sm mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
           {/* Candidate Contact, Photo, Phone, Email, WhatsApp & LinkedIn Strip */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-800">
             <div className="flex items-start sm:items-center gap-4 min-w-0">
               {!contactImgFailed ? (
                 <img
@@ -133,12 +134,12 @@ export default function App() {
                   alt="Agesh Reddy"
                   referrerPolicy="no-referrer"
                   onError={() => setContactImgFailed(true)}
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover object-top border border-slate-200 shrink-0"
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover object-top border border-slate-700 shrink-0"
                 />
               ) : (
                 <div
                   aria-hidden="true"
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center font-display text-lg font-semibold text-slate-700 shrink-0"
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center font-display text-lg font-semibold text-slate-200 shrink-0"
                 >
                   AR
                 </div>
@@ -146,26 +147,26 @@ export default function App() {
 
               <div className="min-w-0 space-y-1.5">
                 <div>
-                  <p className="font-display text-base font-semibold text-slate-900">
+                  <p className="font-display text-base font-semibold text-white">
                     Agesh Reddy
                   </p>
-                  <p className="text-xs text-slate-600">
-                    Candidate Support & Networking · Recruiting & Resume Inquiries
+                  <p className="text-xs text-slate-300">
+                    Placement Consultant | Assured Placement | OPT &amp; STEM Extension Support
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-700">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-300">
                   <a
                     href="tel:+918328083177"
-                    className="inline-flex items-center gap-1.5 hover:text-blue-700 transition-colors font-mono tabular-nums whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 hover:text-blue-400 transition-colors font-mono tabular-nums whitespace-nowrap"
                   >
-                    <Phone className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                     <span>+91 83280 83177</span>
                   </a>
                   <a
                     href="mailto:guntakaageshreddy@gmail.com"
-                    className="inline-flex items-center gap-1.5 hover:text-blue-700 transition-colors break-all"
+                    className="inline-flex items-center gap-1.5 hover:text-blue-400 transition-colors break-all"
                   >
-                    <Mail className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                    <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                     <span>guntakaageshreddy@gmail.com</span>
                   </a>
                 </div>
@@ -177,7 +178,7 @@ export default function App() {
                 href="https://wa.me/918328083177"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>WhatsApp</span>
@@ -186,7 +187,7 @@ export default function App() {
                 href="https://www.linkedin.com/in/agesh-reddy-934b30241/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
               >
                 <span>LinkedIn</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -195,7 +196,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleOpenAuth('login')}
-                  className="px-4 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="px-4 py-2 text-xs font-medium text-slate-100 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   Candidate Login
                 </button>
@@ -203,15 +204,15 @@ export default function App() {
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-            <p className="font-display font-semibold text-slate-800">
-              TalentBridge · Connecting Talent with Opportunity
-            </p>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div className="flex items-center gap-2.5">
+              <BrandLogo size="sm" />
+            </div>
             <div className="flex flex-wrap items-center gap-5">
               <button
                 type="button"
                 onClick={() => handleSelectTab('home')}
-                className="hover:text-slate-900"
+                className="hover:text-white"
               >
                 Home
               </button>
@@ -219,7 +220,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleSelectTab('submissions')}
-                  className="hover:text-slate-900"
+                  className="hover:text-white"
                 >
                   Submissions
                 </button>
@@ -228,7 +229,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleSelectTab('interviews')}
-                  className="hover:text-slate-900"
+                  className="hover:text-white"
                 >
                   Interviews
                 </button>
@@ -236,7 +237,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleSelectTab('services')}
-                className="hover:text-slate-900"
+                className="hover:text-white"
               >
                 Services
               </button>
@@ -245,21 +246,21 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => handleSelectTab('bench')}
-                    className="hover:text-slate-900"
+                    className="hover:text-white"
                   >
                     Bench Candidates
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSelectTab('placements')}
-                    className="hover:text-slate-900"
+                    className="hover:text-white"
                   >
                     Placements
                   </button>
                 </>
               )}
             </div>
-            <p>© {new Date().getFullYear()} TalentBridge Staffing</p>
+            <p>© {new Date().getFullYear()} Connecting Talent Services</p>
           </div>
         </div>
       </footer>
