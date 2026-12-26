@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Phone, Mail, MessageCircle } from 'lucide-react';
 import { api, setAuthToken } from './api';
 import { Navbar } from './components/Navbar';
 import { AuthModal } from './components/AuthModal';
@@ -18,6 +18,7 @@ export default function App() {
   const [stats, setStats] = useState<PublicStats | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<AuthModalMode>('login');
+  const [contactImgFailed, setContactImgFailed] = useState(false);
 
   const isAdmin = user?.role === 'admin';
   const isCandidate = user?.role === 'candidate';
@@ -123,25 +124,71 @@ export default function App() {
 
       <footer className="border-t border-slate-200 bg-white mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-          {/* Candidate Contact & LinkedIn Strip */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
-            <div>
-              <p className="font-display text-sm font-semibold text-slate-900">
-                Candidate Support & Networking
-              </p>
-              <p className="text-xs text-slate-600 mt-1">
-                Connect with Agesh Reddy on LinkedIn for recruiting updates, resume submissions,
-                and opportunity inquiries.
-              </p>
+          {/* Candidate Contact, Photo, Phone, Email, WhatsApp & LinkedIn Strip */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+            <div className="flex items-start sm:items-center gap-4 min-w-0">
+              {!contactImgFailed ? (
+                <img
+                  src="/assets/aistudio/WhatsApp_Image_2026-12-26_at_11.04.43__1__1716e5de.jpeg"
+                  alt="Agesh Reddy"
+                  referrerPolicy="no-referrer"
+                  onError={() => setContactImgFailed(true)}
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover object-top border border-slate-200 shrink-0"
+                />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center font-display text-lg font-semibold text-slate-700 shrink-0"
+                >
+                  AR
+                </div>
+              )}
+
+              <div className="min-w-0 space-y-1.5">
+                <div>
+                  <p className="font-display text-base font-semibold text-slate-900">
+                    Agesh Reddy
+                  </p>
+                  <p className="text-xs text-slate-600">
+                    Candidate Support & Networking · Recruiting & Resume Inquiries
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-700">
+                  <a
+                    href="tel:+918328083177"
+                    className="inline-flex items-center gap-1.5 hover:text-blue-700 transition-colors font-mono tabular-nums whitespace-nowrap"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                    <span>+91 83280 83177</span>
+                  </a>
+                  <a
+                    href="mailto:guntakaageshreddy@gmail.com"
+                    className="inline-flex items-center gap-1.5 hover:text-blue-700 transition-colors break-all"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                    <span>guntakaageshreddy@gmail.com</span>
+                  </a>
+                </div>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a
+                href="https://wa.me/918328083177"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>WhatsApp</span>
+              </a>
               <a
                 href="https://www.linkedin.com/in/agesh-reddy-934b30241/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
               >
-                <span>Agesh Reddy on LinkedIn</span>
+                <span>LinkedIn</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
               {!user && (
