@@ -17,7 +17,7 @@ const PLACEMENT_IMG = '/src/assets/images/card_placement_leadership_179825990224
 
 export function HomePage({ stats, user, onNavigate, onOpenAuth }: HomePageProps) {
   const [heroImgFailed, setHeroImgFailed] = useState(false);
-  const isCandidate = user?.role === 'candidate';
+  const isAdmin = user?.role === 'admin';
 
   return (
     <div className="space-y-16 pb-16">
@@ -98,8 +98,8 @@ export function HomePage({ stats, user, onNavigate, onOpenAuth }: HomePageProps)
           </div>
         </div>
 
-        {/* Full-width 4-column summary strip directly below hero split (hidden for signed-in candidates) */}
-        {!isCandidate && (
+        {/* Full-width 4-column summary strip directly below hero split (Admin only) */}
+        {isAdmin && (
           <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 border-y border-slate-200 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 bg-white">
             <button
               type="button"
@@ -156,8 +156,8 @@ export function HomePage({ stats, user, onNavigate, onOpenAuth }: HomePageProps)
         )}
       </section>
 
-      {/* 3D Pipeline Showcase Cards (shown to guests and admins) */}
-      {!isCandidate && (
+      {/* 3D Pipeline Showcase Cards (Admin only) */}
+      {isAdmin && (
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>

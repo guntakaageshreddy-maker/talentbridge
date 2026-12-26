@@ -10,7 +10,19 @@ interface NavbarProps {
   onLogout: () => void;
 }
 
-const ALL_NAV_ITEMS: { id: NavTab; label: string }[] = [
+const GUEST_NAV_ITEMS: { id: NavTab; label: string }[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'services', label: 'Services' },
+];
+
+const CANDIDATE_NAV_ITEMS: { id: NavTab; label: string }[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'submissions', label: 'Submissions' },
+  { id: 'interviews', label: 'Interviews' },
+  { id: 'services', label: 'Services' },
+];
+
+const ADMIN_NAV_ITEMS: { id: NavTab; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'submissions', label: 'Submissions' },
   { id: 'bench', label: 'Bench Candidates' },
@@ -19,16 +31,14 @@ const ALL_NAV_ITEMS: { id: NavTab; label: string }[] = [
   { id: 'services', label: 'Services' },
 ];
 
-const CANDIDATE_NAV_ITEMS: { id: NavTab; label: string }[] = [
-  { id: 'home', label: 'Home' },
-  { id: 'submissions', label: 'Submissions' },
-  { id: 'services', label: 'Services' },
-];
-
 export function Navbar({ activeTab, onSelectTab, user, onOpenAuth, onLogout }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
-  const navItems = user?.role === 'candidate' ? CANDIDATE_NAV_ITEMS : ALL_NAV_ITEMS;
+  const navItems = !user
+    ? GUEST_NAV_ITEMS
+    : user.role === 'admin'
+    ? ADMIN_NAV_ITEMS
+    : CANDIDATE_NAV_ITEMS;
 
   const handleNav = (id: NavTab) => {
     onSelectTab(id);

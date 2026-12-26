@@ -19,6 +19,7 @@ export default function App() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<AuthModalMode>('login');
 
+  const isAdmin = user?.role === 'admin';
   const isCandidate = user?.role === 'candidate';
 
   const refreshStats = useCallback(async () => {
@@ -34,14 +35,15 @@ export default function App() {
     refreshStats();
   }, [refreshStats]);
 
+  const isTabAllowed = (tab: NavTab, currentUser: AuthUser | null): boolean => {
+    if (!currentUser) return tab === 'home' || tab === 'services';
+    if (currentUser.role === 'admin') return true;
+    return tab === 'home' || tab === 'submissions' || tab === 'interviews' || tab === 'services';
+  };
+
   const handleSelectTab = (tab: NavTab) => {
-    if (
-      user?.role === 'candidate' &&
-      tab !== 'home' &&
-      tab !== 'submissions' &&
-      tab !== 'services'
-    ) {
-      setActiveTab('submissions');
+    if (!isTabAllowed(tab, user)) {
+      setActiveTab(user ? 'submissions' : 'home');
       return;
     }
     setActiveTab(tab);
@@ -56,11 +58,7 @@ export default function App() {
     setAuthToken(token);
     setUser(nextUser);
     refreshStats();
-    if (nextUser.role === 'candidate') {
-      setActiveTab('submissions');
-    } else if (activeTab === 'home') {
-      setActiveTab('submissions');
-    }
+    setActiveTab('submissions');
   };
 
   const handleLogout = async () => {
@@ -71,17 +69,15 @@ export default function App() {
     }
     setAuthToken(null);
     setUser(null);
+    setActiveTab('home');
     refreshStats();
   };
 
-  // Ensure signed-in candidates can only view Home, Submissions, or Services
-  const effectiveTab: NavTab =
-    isCandidate &&
-    activeTab !== 'home' &&
-    activeTab !== 'submissions' &&
-    activeTab !== 'services'
-      ? 'submissions'
-      : activeTab;
+  const effectiveTab: NavTab = isTabAllowed(activeTab, user)
+    ? activeTab
+    : user
+    ? 'submissions'
+    : 'home';
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F9FA] text-slate-900">
@@ -102,24 +98,24 @@ export default function App() {
             onOpenAuth={handleOpenAuth}
           />
         )}
-        {effectiveTab === 'submissions' && (
+        {user && effectiveTab === 'submissions' && (
           <SubmissionsPage
             user={user}
             onOpenAuth={handleOpenAuth}
             onStatsChange={refreshStats}
           />
         )}
-        {!isCandidate && effectiveTab === 'bench' && (
+        {isAdmin && effectiveTab === 'bench' && (
           <BenchPage user={user} onStatsChange={refreshStats} />
         )}
-        {!isCandidate && effectiveTab === 'interviews' && (
+        {(isAdmin || isCandidate) && effectiveTab === 'interviews' && (
           <InterviewsPage
             user={user}
             onOpenAuth={handleOpenAuth}
             onStatsChange={refreshStats}
           />
         )}
-        {!isCandidate && effectiveTab === 'placements' && (
+        {isAdmin && effectiveTab === 'placements' && (
           <PlacementsPage user={user} onStatsChange={refreshStats} />
         )}
         {effectiveTab === 'services' && <ServicesPage user={user} />}
@@ -172,13 +168,24 @@ export default function App() {
               >
                 Home
               </button>
-              <button
-                type="button"
-                onClick={() => handleSelectTab('submissions')}
-                className="hover:text-slate-900"
-              >
-                Submissions
-              </button>
+              {user && (
+                <button
+                  type="button"
+                  onClick={() => handleSelectTab('submissions')}
+                  className="hover:text-slate-900"
+                >
+                  Submissions
+                </button>
+              )}
+              {(isAdmin || isCandidate) && (
+                <button
+                  type="button"
+                  onClick={() => handleSelectTab('interviews')}
+                  className="hover:text-slate-900"
+                >
+                  Interviews
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => handleSelectTab('services')}
@@ -186,7 +193,7 @@ export default function App() {
               >
                 Services
               </button>
-              {!isCandidate && (
+              {isAdmin && (
                 <>
                   <button
                     type="button"
@@ -194,13 +201,6 @@ export default function App() {
                     className="hover:text-slate-900"
                   >
                     Bench Candidates
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSelectTab('interviews')}
-                    className="hover:text-slate-900"
-                  >
-                    Interviews
                   </button>
                   <button
                     type="button"
