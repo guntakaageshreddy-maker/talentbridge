@@ -1,0 +1,228 @@
+import { useState, useEffect, useCallback } from 'react';
+import { ExternalLink } from 'lucide-react';
+import { api, setAuthToken } from './api';
+import { Navbar } from './components/Navbar';
+import { AuthModal } from './components/AuthModal';
+import type { AuthModalMode } from './components/AuthModal';
+import { HomePage } from './components/HomePage';
+import { SubmissionsPage } from './components/SubmissionsPage';
+import { BenchPage } from './components/BenchPage';
+import { InterviewsPage } from './components/InterviewsPage';
+import { PlacementsPage } from './components/PlacementsPage';
+import { ServicesPage } from './components/ServicesPage';
+import type { AuthUser, NavTab, PublicStats } from './types';
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState<NavTab>('home');
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [stats, setStats] = useState<PublicStats | null>(null);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authModalMode, setAuthModalMode] = useState<AuthModalMode>('login');
+
+  const isCandidate = user?.role === 'candidate';
+
+  const refreshStats = useCallback(async () => {
+    try {
+      const data = await api.getPublicStats();
+      setStats(data);
+    } catch {
+      // Quiet fallback when offline
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshStats();
+  }, [refreshStats]);
+
+  const handleSelectTab = (tab: NavTab) => {
+    if (
+      user?.role === 'candidate' &&
+      tab !== 'home' &&
+      tab !== 'submissions' &&
+      tab !== 'services'
+    ) {
+      setActiveTab('submissions');
+      return;
+    }
+    setActiveTab(tab);
+  };
+
+  const handleOpenAuth = (mode: AuthModalMode = 'login') => {
+    setAuthModalMode(mode);
+    setAuthModalOpen(true);
+  };
+
+  const handleAuthenticated = (token: string, nextUser: AuthUser) => {
+    setAuthToken(token);
+    setUser(nextUser);
+    refreshStats();
+    if (nextUser.role === 'candidate') {
+      setActiveTab('submissions');
+    } else if (activeTab === 'home') {
+      setActiveTab('submissions');
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await api.logout();
+    } catch {
+      // Clear local session regardless of network failure
+    }
+    setAuthToken(null);
+    setUser(null);
+    refreshStats();
+  };
+
+  // Ensure signed-in candidates can only view Home, Submissions, or Services
+  const effectiveTab: NavTab =
+    isCandidate &&
+    activeTab !== 'home' &&
+    activeTab !== 'submissions' &&
+    activeTab !== 'services'
+      ? 'submissions'
+      : activeTab;
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F8F9FA] text-slate-900">
+      <Navbar
+        activeTab={effectiveTab}
+        onSelectTab={handleSelectTab}
+        user={user}
+        onOpenAuth={() => handleOpenAuth('login')}
+        onLogout={handleLogout}
+      />
+
+      <main className="flex-1">
+        {effectiveTab === 'home' && (
+          <HomePage
+            stats={stats}
+            user={user}
+            onNavigate={handleSelectTab}
+            onOpenAuth={handleOpenAuth}
+          />
+        )}
+        {effectiveTab === 'submissions' && (
+          <SubmissionsPage
+            user={user}
+            onOpenAuth={handleOpenAuth}
+            onStatsChange={refreshStats}
+          />
+        )}
+        {!isCandidate && effectiveTab === 'bench' && (
+          <BenchPage user={user} onStatsChange={refreshStats} />
+        )}
+        {!isCandidate && effectiveTab === 'interviews' && (
+          <InterviewsPage
+            user={user}
+            onOpenAuth={handleOpenAuth}
+            onStatsChange={refreshStats}
+          />
+        )}
+        {!isCandidate && effectiveTab === 'placements' && (
+          <PlacementsPage user={user} onStatsChange={refreshStats} />
+        )}
+        {effectiveTab === 'services' && <ServicesPage user={user} />}
+      </main>
+
+      <footer className="border-t border-slate-200 bg-white mt-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+          {/* Candidate Contact & LinkedIn Strip */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+            <div>
+              <p className="font-display text-sm font-semibold text-slate-900">
+                Candidate Support & Networking
+              </p>
+              <p className="text-xs text-slate-600 mt-1">
+                Connect with Agesh Reddy on LinkedIn for recruiting updates, resume submissions,
+                and opportunity inquiries.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href="https://www.linkedin.com/in/agesh-reddy-934b30241/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>Agesh Reddy on LinkedIn</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              {!user && (
+                <button
+                  type="button"
+                  onClick={() => handleOpenAuth('login')}
+                  className="px-4 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                >
+                  Candidate Login
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p className="font-display font-semibold text-slate-800">
+              TalentBridge · Connecting Talent with Opportunity
+            </p>
+            <div className="flex flex-wrap items-center gap-5">
+              <button
+                type="button"
+                onClick={() => handleSelectTab('home')}
+                className="hover:text-slate-900"
+              >
+                Home
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSelectTab('submissions')}
+                className="hover:text-slate-900"
+              >
+                Submissions
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSelectTab('services')}
+                className="hover:text-slate-900"
+              >
+                Services
+              </button>
+              {!isCandidate && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectTab('bench')}
+                    className="hover:text-slate-900"
+                  >
+                    Bench Candidates
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectTab('interviews')}
+                    className="hover:text-slate-900"
+                  >
+                    Interviews
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectTab('placements')}
+                    className="hover:text-slate-900"
+                  >
+                    Placements
+                  </button>
+                </>
+              )}
+            </div>
+            <p>© {new Date().getFullYear()} TalentBridge Staffing</p>
+          </div>
+        </div>
+      </footer>
+
+      <AuthModal
+        open={authModalOpen}
+        initialMode={authModalMode}
+        onClose={() => setAuthModalOpen(false)}
+        onAuthenticated={handleAuthenticated}
+      />
+    </div>
+  );
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Connecting Talent with Opportunity",
+  "description": "Candidate portal and staffing operations hub with SQLite-backed accounts, resume submissions, admin review, bench roster, interviews, and placements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

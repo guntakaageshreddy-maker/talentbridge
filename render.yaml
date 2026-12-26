@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: talentbridge-staffing
+    runtime: node
+    plan: starter
+    buildCommand: npm install && npm run build
+    startCommand: node server.ts
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: talentbridge-data
+      mountPath: /var/data
+      sizeGB: 1
